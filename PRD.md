@@ -1,0 +1,53 @@
+# PRD: Plant Leaf Disease Detector with Fuzzy Severity Grading
+
+**Course:** CSC-449 Neural Networks & Fuzzy Logic (Assignment 4), Bahria University Islamabad, group of 4
+**Deadline:** 2026-12-17
+**Full spec:** [PROJECT_GUIDE.md](PROJECT_GUIDE.md) (the source of truth; this PRD summarises it)
+
+## 1. Problem
+Farmers and students cannot easily tell which disease a tomato leaf has, or how bad it is. We want a simple tool that identifies the disease from one photo and says how severe it is in human terms (Mild / Moderate / Severe), with basic advice.
+
+## 2. Goal (course story)
+- **Neural network** learns patterns from data: *which disease is this?*
+- **Fuzzy logic** models vague human judgement: *how bad is it, what should be done?*
+
+## 3. Users
+- Course instructor / evaluators (live demo + report).
+- Team members (must be able to explain every part).
+
+## 4. Functional requirements
+| ID | Requirement |
+|---|---|
+| F1 | User uploads one leaf image (jpg/png, max 5 MB) or clicks a bundled sample. |
+| F2 | System predicts the disease class (MobileNetV2) with confidence and top-3 predictions. |
+| F3 | System estimates infected area % using OpenCV HSV segmentation and returns an overlay image. |
+| F4 | Fuzzy system (inputs: infected area, confidence) outputs severity score 0–10 and label Mild/Moderate/Severe. |
+| F5 | Healthy with high confidence → skip fuzzy, return "No disease detected" (`severity_label = "None"`). |
+| F6 | Advice text per severity, plus disclaimer "Educational project, not professional agronomy advice." |
+| F7 | UI shows membership function plots with current input marked and the rules that fired with strengths. |
+| F8 | Invalid uploads return HTTP 400 with a clear message; UI shows loading, error and empty states. |
+
+## 5. Non-functional requirements
+- Runs locally: FastAPI on port 8000, React (Vite) on port 5173.
+- Model loaded once at startup and warmed up; prediction under ~2 s on CPU.
+- Reproducible: seed 42, fixed 70/15/15 stratified split saved to file lists.
+- All tunables in `config.py`. No dataset or large model files in Git.
+
+## 6. Scope
+**In:** Tomato only (10 PlantVillage classes; fallback Potato, 3 classes), plain-background single leaf images, classifier + segmentation + fuzzy + web demo + evaluation + report + slides.
+**Out:** Field photos with clutter, multiple leaves, mobile app, cloud deployment, ground-truth severity labels.
+
+## 7. Success criteria
+- Fine-tuned MobileNetV2 beats the baseline CNN on the test set (accuracy, macro F1); confusion matrix and curves saved.
+- Segmentation sanity tests pass (green leaf ≈ 0%, brown leaf high %).
+- Fuzzy outputs shown to behave more sensibly than hard thresholds near boundaries (5–10 examples).
+- End-to-end demo works from upload to advice, with a backup screen recording.
+
+## 8. Known limitations (must appear in report)
+- No severity ground truth → severity validated only by team self-labelled agreement.
+- Lab images → lower accuracy on real field photos.
+- Near-duplicate images in PlantVillage can inflate test accuracy.
+- Yellowing/mottling diseases (yellow leaf curl, mosaic) are harder to segment by colour.
+
+## 9. Deliverables
+Repo + README, trained model + evaluation, documented fuzzy system, React + FastAPI demo, report, slides, screen recording.

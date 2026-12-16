@@ -1,0 +1,15 @@
+tensorflow>=2.20
+opencv-python
+numpy
+pandas
+scikit-learn
+scikit-fuzzy
+networkx
+scipy
+matplotlib
+seaborn
+Pillow
+fastapi
+uvicorn[standard]
+python-multipart
+pytest

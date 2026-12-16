@@ -1,0 +1,78 @@
+# Phases (compressed one-day plan)
+
+Deadline: **2026-12-17**. Tick boxes as work is done and update [MEMORY.md](MEMORY.md) at the end of each phase.
+Training is the slowest step, so Phase 2 starts as early as possible and runs in the background while Phases 3–6 are built.
+
+---
+
+## Phase 0: Repo setup
+- [ ] `git init`, `.gitignore` (data/, models/*.h5, models/*.keras, __pycache__, node_modules/, frontend/dist/, .env)
+- [ ] Folder structure from guide Section 7
+- [ ] `requirements.txt`
+- [ ] `config.py` with all tunables
+- [ ] Python venv created and packages installed
+**Done when:** `python -c "import tensorflow, cv2, skfuzzy, fastapi"` works.
+
+## Phase 1: Data
+- [ ] Download PlantVillage (Kaggle), keep Tomato classes only → `data/raw/PlantVillage/`
+- [ ] `src/data_utils.py`: stratified 70/15/15 split, seed 42, save file lists to `data/splits/*.csv`
+- [ ] Class counts table + sample grid → `results/`
+**Done when:** split CSVs exist and class counts are recorded.
+
+## Phase 2: Classifier (Colab GPU)
+- [ ] `src/model.py` (MobileNetV2 + baseline CNN)
+- [ ] `src/train.py` + `notebooks/02_train_classifier.ipynb` (Colab-ready, checkpoints to Drive)
+- [ ] Train baseline CNN (few epochs)
+- [ ] Train MobileNetV2 phase 1 (frozen) and phase 2 (fine-tune)
+- [ ] `src/evaluate.py`: metrics, confusion matrix, curves, comparison table → `results/`
+- [ ] Download `models/mobilenetv2_tomato.keras` + `models/class_names.json`
+**Done when:** test metrics table for all 3 models is saved.
+
+## Phase 3: Segmentation
+- [ ] `src/segmentation.py` (leaf mask, infected mask, %, overlay)
+- [ ] Tune HSV thresholds on samples per disease, record in `config.py` + `results/decisions.md`
+- [ ] Sanity tests: `tests/test_segmentation.py` (green ≈ 0%, brown high)
+- [ ] Sample grid (original / mask / overlay) → `results/`
+**Done when:** tests pass and grid looks sensible.
+
+## Phase 4: Fuzzy system
+- [ ] `src/fuzzy_severity.py` (MFs, 6 rules, centroid, label, rules fired, advice)
+- [ ] Sanity tests: `tests/test_fuzzy.py`
+- [ ] MF plots + fuzzy vs hard-threshold comparison table → `results/`
+**Done when:** tests pass and comparison table is saved.
+
+## Phase 5: Pipeline + Backend
+- [ ] `src/pipeline.py` `predict()` (Healthy special case)
+- [ ] `backend/schemas.py`, `backend/main.py` (lifespan load + warm-up, /health, /predict, /fuzzy/config, CORS, validation)
+- [ ] Test with curl / Swagger UI at `http://localhost:8000/docs`
+**Done when:** `/predict` returns the contract JSON for a real image.
+
+## Phase 6: Frontend
+- [ ] Vite React app in `frontend/`, `.env.example`
+- [ ] `api.js` with mock mode
+- [ ] Components: UploadBox, ResultCard, OverlayCompare, SeverityGauge, FuzzyPanel, AdviceBanner
+- [ ] Loading / error / empty states
+- [ ] Sample leaves in `public/samples/`
+**Done when:** UI works in mock mode, then against the real API.
+
+## Phase 7: Integration + evaluation
+- [ ] `run_demo.bat` / `run_demo.sh`
+- [ ] End-to-end test on every sample + 2–3 outside images
+- [ ] Manual checks (reduced to ~10 leaves): infected % by eye vs algorithm; severity agreement
+- [ ] README with setup, dataset download, run steps
+**Done when:** demo runs from one script and README is complete.
+
+## Phase 8: Report, slides, recording
+- [ ] Report: problem, dataset, methods (NN, segmentation, fuzzy), results, limitations, conclusion
+- [ ] Slides
+- [ ] Backup screen recording of the demo
+**Done when:** all deliverables in guide Section 10 are ticked.
+
+---
+
+### Cut list if time runs short (in order)
+1. Drop `/fuzzy/config` (hard-code MF params in frontend).
+2. Reduce epochs; skip baseline fine-tuning comparisons beyond one run.
+3. Switch to Potato (3 classes).
+4. Drop confidence input from fuzzy system.
+5. Replace React with a one-file Streamlit page calling `pipeline.predict()`.
