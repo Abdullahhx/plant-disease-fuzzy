@@ -14,9 +14,10 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** `python -c "import tensorflow, cv2, skfuzzy, fastapi"` works.
 
 ## Phase 1: Data
-- [ ] Download PlantVillage (Kaggle), keep Tomato classes only → `data/raw/PlantVillage/`
-- [ ] `src/data_utils.py`: stratified 70/15/15 split, seed 42, save file lists to `data/splits/*.csv`
+- [ ] Download PlantVillage (Kaggle `abdallahalidev/plantvillage-dataset`, `color` folder), copy **all 38 class folders** → `data/raw/PlantVillage/` (save download to D:, C: is full)
+- [ ] `src/data_utils.py`: read classes, save `models/class_names.json`, stratified 70/15/15 split, seed 42, save `data/splits/*.csv`, class weights
 - [ ] Class counts table + sample grid → `results/`
+- [ ] Collect 10–20 outside images (own photos / web, incl. unsupported plants) → `data/outside/`
 **Done when:** split CSVs exist and class counts are recorded.
 
 ## Phase 2: Classifier (Colab GPU)
@@ -25,7 +26,8 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 - [ ] Train baseline CNN (few epochs)
 - [ ] Train MobileNetV2 phase 1 (frozen) and phase 2 (fine-tune)
 - [ ] `src/evaluate.py`: metrics, confusion matrix, curves, comparison table → `results/`
-- [ ] Download `models/mobilenetv2_tomato.keras` + `models/class_names.json`
+- [ ] Tune `UNSURE_CONFIDENCE` on validation set + outside set
+- [ ] Download `models/mobilenetv2_plantvillage.keras` + `models/class_names.json`
 **Done when:** test metrics table for all 3 models is saved.
 
 ## Phase 3: Segmentation
@@ -42,7 +44,7 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** tests pass and comparison table is saved.
 
 ## Phase 5: Pipeline + Backend
-- [ ] `src/pipeline.py` `predict()` (Healthy special case)
+- [ ] `src/pipeline.py` `predict()` (Unsure + Healthy special cases)
 - [ ] `backend/schemas.py`, `backend/main.py` (lifespan load + warm-up, /health, /predict, /fuzzy/config, CORS, validation)
 - [ ] Test with curl / Swagger UI at `http://localhost:8000/docs`
 **Done when:** `/predict` returns the contract JSON for a real image.
@@ -73,6 +75,6 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 ### Cut list if time runs short (in order)
 1. Drop `/fuzzy/config` (hard-code MF params in frontend).
 2. Reduce epochs; skip baseline fine-tuning comparisons beyond one run.
-3. Switch to Potato (3 classes).
+3. Switch to tomato only (`CROP_FILTER = ["Tomato"]`, 10 classes).
 4. Drop confidence input from fuzzy system.
 5. Replace React with a one-file Streamlit page calling `pipeline.predict()`.

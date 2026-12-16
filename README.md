@@ -2,7 +2,7 @@
 
 CSC-449 Neural Networks & Fuzzy Logic, Bahria University Islamabad.
 
-Upload a tomato leaf photo → a MobileNetV2 CNN classifies the disease → OpenCV estimates the infected area % → a fuzzy inference system grades severity (Mild / Moderate / Severe) and gives advice. React frontend + FastAPI backend.
+Upload a leaf photo of one of 14 supported crops → a MobileNetV2 CNN classifies the crop and disease (38 PlantVillage classes, or "Unsure" for unsupported plants) → OpenCV estimates the infected area % → a fuzzy inference system grades severity (Mild / Moderate / Severe) and gives advice. React frontend + FastAPI backend.
 
 Docs: [PROJECT_GUIDE.md](PROJECT_GUIDE.md) (full spec), [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), [PHASES.md](PHASES.md), [MEMORY.md](MEMORY.md).
 
@@ -19,11 +19,11 @@ pip install -r requirements.txt
 
 ## Dataset
 
-PlantVillage, Tomato subset (10 classes). Not committed to Git.
+PlantVillage, all 38 classes (14 crops: Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, Tomato). Images are not committed to Git.
 
-1. Download PlantVillage from Kaggle (details added in Phase 1).
-2. Copy only the `Tomato___*` class folders into `data/raw/PlantVillage/`.
-3. Run the split script (Phase 1) to create `data/splits/{train,val,test}.csv`.
+1. Download `abdallahalidev/plantvillage-dataset` from Kaggle.
+2. Copy all 38 class folders from its `color` folder into `data/raw/PlantVillage/`.
+3. Run the split script (Phase 1) to create `data/splits/{train,val,test}.csv` (70/15/15, stratified, seed 42). The CSVs are committed so everyone uses the same test set.
 
 ## Running the demo
 

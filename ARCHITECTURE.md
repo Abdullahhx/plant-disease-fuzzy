@@ -35,14 +35,14 @@ disease, confidence, top3   infected_pct, overlay
 
 | File | Responsibility | Depends on |
 |---|---|---|
-| `config.py` | Paths, class names, IMG_SIZE=224, SEED=42, HSV thresholds, fuzzy MF params, rules text, advice table | – |
-| `src/data_utils.py` | Subset tomato classes, stratified 70/15/15 split (saved lists), tf.data loaders, augmentation (train only) | config |
+| `config.py` | Paths, `is_healthy()`, `display_name()`, IMG_SIZE=224, SEED=42, HSV thresholds, fuzzy MF params, rules, advice, UNSURE/HEALTHY thresholds | – |
+| `src/data_utils.py` | Read the 38 class folders (optional `CROP_FILTER`), save `class_names.json`, stratified 70/15/15 split (saved CSVs), class weights, tf.data loaders, augmentation (train only) | config |
 | `src/model.py` | `build_mobilenetv2(num_classes)`, `build_baseline_cnn(num_classes)` | config |
 | `src/train.py` | Two-phase training: frozen head (lr 1e-3) → unfreeze last ~30 layers (lr 1e-5). EarlyStopping + ModelCheckpoint | data_utils, model |
 | `src/evaluate.py` | Accuracy, precision, recall, F1 (macro + per class), confusion matrix, curves → `results/` | – |
 | `src/segmentation.py` | `leaf_mask`, `infected_mask`, `infected_percentage`, `make_overlay` | config |
 | `src/fuzzy_severity.py` | Build skfuzzy control system once; `grade(infected_pct, confidence)` → score, label, memberships, rules fired; `advice(label)` | config |
-| `src/pipeline.py` | `Predictor` class (loads model + fuzzy once) and `predict(image_path_or_array) -> dict` | all src |
+| `src/pipeline.py` | `Predictor` class (loads model + fuzzy once) and `predict(image_path_or_array) -> dict`. Order: classify → if conf < UNSURE → "Unsure"; elif healthy → "None"; else segment + fuzzy | all src |
 | `backend/main.py` | FastAPI app: lifespan load + warm-up, `/health`, `/predict`, `/fuzzy/config`, CORS, upload validation | pipeline |
 | `backend/schemas.py` | Pydantic response models matching the API contract | – |
 | `frontend/src/api.js` | `predict(file)`, `getFuzzyConfig()`, mock mode via `VITE_USE_MOCK` | – |
@@ -54,7 +54,9 @@ disease, confidence, top3   infected_pct, overlay
 - Augmentation: flip, rotation ±20°, zoom, brightness.
 - Loss: categorical cross-entropy; optimizer Adam.
 - Baseline: 3 conv blocks (Conv-BN-ReLU-MaxPool) → GAP → Dense.
-- Saved model: `models/mobilenetv2_tomato.keras` + `models/class_names.json`.
+- Classes: all 38 PlantVillage classes (14 crops), names read from folders → `models/class_names.json`. Class weights on (imbalanced data).
+- Data: stratified 70/15/15 split, seed 42, CSVs in `data/splits/` (committed). Test split (~8,150 images) used once for final metrics.
+- Saved model: `models/mobilenetv2_plantvillage.keras` + `models/class_names.json`.
 
 ## 4. Segmentation (OpenCV, HSV, H in 0–179)
 1. Resize to 224x224, BGR → HSV.
@@ -87,13 +89,14 @@ Note: rules 1 and 4 overlap on purpose; centroid blends them, so low confidence 
 ```json
 {
   "disease": "Tomato___Early_blight",
-  "disease_display": "Tomato Early Blight",
+  "disease_display": "Tomato - Early blight",
   "confidence": 0.96,
   "top3": [{"label": "...", "prob": 0.96}],
   "infected_pct": 34.2,
   "severity_score": 6.2,
-  "severity_label": "Mild | Moderate | Severe | None",
+  "severity_label": "Mild | Moderate | Severe | None | Unsure",
   "advice": "...",
+  "note": null,
   "fuzzy": {
     "area_memberships": {"Low": 0.0, "Medium": 0.6, "High": 0.3},
     "rules_fired": [{"rule": "IF ...", "strength": 0.6}]
@@ -101,6 +104,7 @@ Note: rules 1 and 4 overlap on purpose; centroid blends them, so low confidence 
   "overlay_png_base64": "data:image/png;base64,..."
 }
 ```
+"Unsure" → `severity_score`, `fuzzy` are null and `note` explains. `note` also carries the rule-5 "recheck" flag.
 Errors: 400 `{"detail": "..."}` for bad type/size, 500 for unexpected failures.
 Other endpoints: `GET /health` → `{"status":"ok"}`, `GET /fuzzy/config` → MF params + rules.
 

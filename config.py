@@ -16,8 +16,10 @@ SPLITS_DIR = DATA_DIR / "splits"                 # train.csv / val.csv / test.cs
 MODELS_DIR = ROOT_DIR / "models"
 RESULTS_DIR = ROOT_DIR / "results"
 
-MODEL_PATH = MODELS_DIR / "mobilenetv2_tomato.keras"
-BASELINE_MODEL_PATH = MODELS_DIR / "baseline_cnn_tomato.keras"
+OUTSIDE_DIR = DATA_DIR / "outside"              # small non-PlantVillage sanity set
+
+MODEL_PATH = MODELS_DIR / "mobilenetv2_plantvillage.keras"
+BASELINE_MODEL_PATH = MODELS_DIR / "baseline_cnn_plantvillage.keras"
 CLASS_NAMES_PATH = MODELS_DIR / "class_names.json"
 
 # ---------------------------------------------------------------------------
@@ -28,24 +30,28 @@ SEED = 42
 # ---------------------------------------------------------------------------
 # Dataset
 # ---------------------------------------------------------------------------
-CROP = "Tomato"  # fallback: "Potato" (3 classes) if time runs short
+# Which crops to use. None = all 38 PlantVillage classes (14 crops).
+# Fallback if training is too slow: CROP_FILTER = ["Tomato"]  (10 classes).
+CROP_FILTER = None
 
-# Folder names as they appear in PlantVillage. Verify against the downloaded
-# copy: some mirrors spell them slightly differently.
-CLASS_NAMES = [
-    "Tomato___Bacterial_spot",
-    "Tomato___Early_blight",
-    "Tomato___Late_blight",
-    "Tomato___Leaf_Mold",
-    "Tomato___Septoria_leaf_spot",
-    "Tomato___Spider_mites Two-spotted_spider_mite",
-    "Tomato___Target_Spot",
-    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-    "Tomato___Tomato_mosaic_virus",
-    "Tomato___healthy",
-]
-HEALTHY_CLASS = "Tomato___healthy"
-NUM_CLASSES = len(CLASS_NAMES)
+# Class names are NOT hard-coded: they are read from the class folders in
+# RAW_DIR (sorted alphabetically) by src/data_utils.py and saved to
+# CLASS_NAMES_PATH, so training and inference always use the same order.
+# Folder naming in PlantVillage: "Crop___Condition", e.g. "Apple___Apple_scab".
+CLASS_SEPARATOR = "___"
+HEALTHY_SUFFIX = "healthy"   # any class ending in this is a healthy class
+
+
+def is_healthy(class_name: str) -> bool:
+    """True if the class name is one of the healthy classes (any crop)."""
+    return class_name.lower().endswith(HEALTHY_SUFFIX)
+
+
+def display_name(class_name: str) -> str:
+    """Turn 'Corn_(maize)___Common_rust_' into 'Corn (maize) - Common rust'."""
+    crop, _, condition = class_name.partition(CLASS_SEPARATOR)
+    clean = lambda s: " ".join(s.replace("_", " ").replace(",", " ").split())
+    return f"{clean(crop)} - {clean(condition)}" if condition else clean(crop)
 
 TRAIN_FRAC, VAL_FRAC, TEST_FRAC = 0.70, 0.15, 0.15
 
@@ -62,6 +68,7 @@ AUG_BRIGHTNESS = 0.2
 
 # MobileNetV2 two-phase training
 DROPOUT = 0.3
+USE_CLASS_WEIGHTS = True     # classes range from ~150 to ~5,500 images
 PHASE1_EPOCHS = 5            # frozen base, train head only
 PHASE1_LR = 1e-3
 PHASE2_EPOCHS = 5            # fine-tune top layers
@@ -121,6 +128,13 @@ FUZZY_RULES = [
     ("High", "High", "Severe", None),
 ]
 
+# Below this top-class confidence the prediction is treated as "Unsure"
+# (probably an unsupported plant or a bad photo): no fuzzy grading.
+# Tune on the validation set + outside sanity set.
+UNSURE_CONFIDENCE = 0.60
+UNSURE_NOTE = ("Not confident: this plant may not be one of the 14 supported "
+               "crops. Try a clearer photo of a single leaf on a plain background.")
+
 # Healthy prediction at or above this confidence skips fuzzy grading
 HEALTHY_SKIP_CONFIDENCE = 0.80
 
@@ -129,6 +143,7 @@ CRISP_THRESHOLDS = {"Mild": (0, 20), "Moderate": (20, 50), "Severe": (50, 100)}
 
 ADVICE = {
     "None": "No disease detected. Keep monitoring the plant.",
+    "Unsure": "Upload a clear photo of a single leaf from a supported crop.",
     "Mild": "Monitor the plant, remove the few affected leaves, improve airflow.",
     "Moderate": "Remove affected leaves, avoid overhead watering, consider a "
                 "suitable fungicide or treatment for the detected disease.",

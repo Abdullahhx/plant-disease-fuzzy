@@ -28,12 +28,14 @@ The course is *Neural Networks and Fuzzy Logic*, so the central story of the pro
 ## 2. Scope (keep it small and finishable)
 
 **In scope**
-- One crop only: **Tomato** (10 classes in PlantVillage). Potato (3 classes) is the fallback if time is short.
+- **Full PlantVillage: 14 crops, 38 classes** (26 diseases + 12 healthy classes). *Changed 2026-12-16 from tomato-only, so the demo works for more than one plant.* Tomato only (10 classes) is the fallback if training time is short.
+- **Low-confidence rejection:** if the top probability is below `UNSURE_CONFIDENCE` (config), the app says "Not confident, this plant may not be one of the 14 supported crops" and skips severity grading. This handles leaves from unsupported plants.
 - Single-leaf images with plain backgrounds (PlantVillage style).
 - Disease classification, infected-area estimation, fuzzy severity, React + FastAPI demo, evaluation, report, slides.
 
 **Out of scope**
-- Real-field images with cluttered backgrounds, multiple leaves per image, mobile app, deployment to cloud.
+- Detecting diseases on *any* plant (no dataset covers that), real-field images with cluttered backgrounds, multiple leaves per image, mobile app, deployment to cloud.
+- Training on PlantDoc or other field datasets (labels do not match and field photos break colour segmentation).
 - Ground-truth severity labels (the dataset does not have them, see Section 8).
 
 ---
@@ -63,16 +65,19 @@ The frontend has its own `package.json` (React, Vite, Recharts) inside `frontend
 
 - **Name:** PlantVillage (available on Kaggle and TensorFlow Datasets). Verify the exact source and version before downloading, as mirrors differ.
 - **Size:** about 54,000 labelled leaf images across 38 classes in the full set.
-- **Used here:** the Tomato subset only. Typical classes:
-  - Bacterial spot, Early blight, Late blight, Leaf mold, Septoria leaf spot, Spider mites (two-spotted), Target spot, Yellow leaf curl virus, Mosaic virus, Healthy.
-- **Split:** 70% train / 15% validation / 15% test, **stratified by class**, with a fixed random seed (42). Do the split once and save the file lists, so every experiment uses the same test set.
+- **Used here:** the **full set, all 38 classes** (Kaggle `abdallahalidev/plantvillage-dataset`, `color` folder). Crops: Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, Tomato. Folder names are `Crop___Condition`; class names are read from the folders and saved to `models/class_names.json`. Every class whose name ends in `healthy` counts as healthy.
+- **Classes are imbalanced** (from about 150 to 5,500 images per class). Report macro F1 as well as accuracy; consider class weights if small classes perform badly.
+- **Split:** 70% train / 15% validation / 15% test (about 38,000 / 8,150 / 8,150 images), **stratified by class**, with a fixed random seed (42). Do the split once and save the file lists (`data/splits/*.csv`, committed), so every experiment uses the same test set. The test set is used **once**, for the final numbers.
+- **Outside sanity set:** 10 to 20 images not from PlantVillage (own photos or web images), including a few unsupported plants, kept in `data/outside/`. Used only to demonstrate the low-confidence message and real-world behaviour, never for training or tuning.
 - **Warning:** PlantVillage contains near-duplicate images of the same leaf photographed from several angles. If possible, keep such near-duplicates within one split to avoid inflated accuracy, and mention this limitation in the report.
 
 Expected folder layout after download:
 
 ```
 data/
-  raw/PlantVillage/Tomato___Bacterial_spot/...
+  raw/PlantVillage/Apple___Apple_scab/...   (all 38 class folders)
+  splits/{train,val,test}.csv
+  outside/                                  (small sanity set)
   processed/
     train/<class>/...
     val/<class>/...
@@ -169,7 +174,9 @@ Built with `scikit-fuzzy` (control system API).
 
 **Defuzzification:** centroid. Final severity label = the output set with the highest membership at the crisp score.
 
-**Special case:** if the classifier predicts *Healthy* with high confidence, skip fuzzy grading and return "No disease detected".
+**Special cases (checked before fuzzy grading):**
+- If the top confidence is below `UNSURE_CONFIDENCE`, skip fuzzy grading, set `severity_label` to `"Unsure"` and `note` to "Not confident, this plant may not be one of the 14 supported crops. Try a clearer photo of a single leaf."
+- If the classifier predicts any *healthy* class with high confidence, skip fuzzy grading and return "No disease detected".
 
 **Advice table** (keep short and generic; do not present as professional agronomy advice):
 
@@ -298,7 +305,8 @@ def predict(image_path_or_array) -> dict:
         "confidence": float,       # 0..1
         "infected_pct": float,     # 0..100
         "severity_score": float,   # 0..10
-        "severity_label": str,     # "Mild" | "Moderate" | "Severe" | "None"
+        "severity_label": str,     # "Mild" | "Moderate" | "Severe" | "None" | "Unsure"
+        "note": str | None,        # e.g. low-confidence message or "recheck" flag
         "advice": str,
         "overlay": np.ndarray,     # image with infected region highlighted
         "top3": list,              # [{"label": str, "prob": float}, ...]
@@ -326,6 +334,7 @@ Response (200):
   "severity_score": 6.2,
   "severity_label": "Moderate",
   "advice": "Remove affected leaves, avoid overhead watering, ...",
+  "note": null,
   "fuzzy": {
     "area_memberships": {"Low": 0.0, "Medium": 0.6, "High": 0.3},
     "rules_fired": [
@@ -336,7 +345,7 @@ Response (200):
 }
 ```
 
-Errors: HTTP 400 `{"detail": "message"}` for a bad file type or size, HTTP 500 for unexpected failures. For a healthy leaf, `severity_label` is `"None"` and `infected_pct` may still be returned.
+Errors: HTTP 400 `{"detail": "message"}` for a bad file type or size, HTTP 500 for unexpected failures. For a healthy leaf, `severity_label` is `"None"` and `infected_pct` may still be returned. For a low-confidence prediction, `severity_label` is `"Unsure"`, `severity_score` is `null`, `fuzzy` is `null`, and `note` explains why. `note` also carries the rule 5 "recheck with another photo" flag. (`note` and `"Unsure"` added 2026-12-16 with the switch to 38 classes.)
 
 Treat this contract as frozen. If a field must change, update this guide, `backend/schemas.py` and the frontend in the same commit.
 
@@ -346,7 +355,7 @@ Treat this contract as frozen. If a field must change, update this guide, `backe
 
 | Member | Role | Main deliverables |
 |---|---|---|
-| 1 | Data & preprocessing, then backend | Download, subset to tomato, stratified split, augmentation, data exploration notebook; then the FastAPI `/predict` wrapper around `pipeline.py` |
+| 1 | Data & preprocessing, then backend | Download full PlantVillage (38 classes), stratified split, augmentation, data exploration notebook; then the FastAPI `/predict` wrapper around `pipeline.py` |
 | 2 | Neural network | MobileNetV2 two-phase training, baseline CNN, metrics, confusion matrix, saved model |
 | 3 | Image processing | HSV segmentation, infected % function, overlay, threshold tuning, manual comparison sample |
 | 4 | Fuzzy system & frontend | Membership functions, rules, advice mapping, React UI (upload, results, fuzzy plots), connects to the API |
@@ -391,7 +400,9 @@ Adjust to the real deadlines given by the instructor.
 | Very high accuracy (99%+) looks suspicious | Explain near-duplicate leakage, test on a few outside images (own photos or web images) as a sanity check |
 | Colab disconnects during training | Save checkpoints to Drive each epoch, use EarlyStopping |
 | Fuzzy part feels disconnected from the network | Use classifier confidence as a fuzzy input, and show rule firing in the demo |
-| Time runs short | Drop to potato (3 classes), drop the confidence input, keep the core pipeline. Last-resort fallback: a one-file Streamlit page that calls `pipeline.predict()` directly |
+| Uploaded leaf is from an unsupported plant | Low-confidence threshold returns "Unsure"; demonstrate it with the outside sanity set; state the limitation in the report |
+| 38-class training too slow on Colab | Fewer epochs, smaller fine-tune depth; fallback to tomato only (10 classes) |
+| Time runs short | Drop to tomato only (10 classes), drop the confidence input, keep the core pipeline. Last-resort fallback: a one-file Streamlit page that calls `pipeline.predict()` directly |
 | CORS or port errors between React and FastAPI | Enable `CORSMiddleware` for `http://localhost:5173`, keep URLs in `.env`, test `/health` from the frontend early |
 | Slow first prediction (model load) | Load the model once at API startup and warm it up with a dummy image |
 | Two servers to start on demo day | Provide `run_demo.sh` / `run_demo.bat`, start everything before the presentation, keep a screen recording as backup |

@@ -22,9 +22,14 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 | 2026-12-16 | Compress 4-week plan into one day, follow PHASES.md | Deadline is tomorrow |
 | 2026-12-16 | Train on Google Colab GPU, run inference locally on CPU | TensorFlow on native Windows is CPU-only |
 | 2026-12-16 | Keep fuzzy rules 1 and 4 overlapping; explain in report | Centroid blends them so low confidence raises severity |
+| 2026-12-16 | **Scope changed: full PlantVillage, 38 classes / 14 crops** (was tomato only) | User wants more than one plant; "any leaf" is impossible, explained to user |
+| 2026-12-16 | Add "Unsure" (conf < UNSURE_CONFIDENCE) + `note` field in API | Catch unsupported plants; also carries rule-5 recheck flag |
+| 2026-12-16 | Do NOT use PlantDoc (neither training nor test) | User chose plain PlantVillage; labels mismatch, field photos break segmentation |
+| 2026-12-16 | Test data = held-out stratified 15% of PlantVillage (~8,150) + small outside sanity set | Fair, fixed test set; outside set demos "Unsure" |
 
 ## Open questions (ask the user)
-- [ ] Is PlantVillage tomato data already downloaded? Kaggle access?
+- [ ] Full PlantVillage (all 38 folders) downloaded into data/raw/PlantVillage/? (user told how, waiting)
+- [ ] Is the instructor OK with scope change from tomato-only to 14 crops? (user to confirm with group)
 - [ ] Training on Colab or a local NVIDIA GPU?
 - [ ] Are teammates doing any part, or is Claude building everything?
 - [x] Python version installed locally? Node.js installed? → 3.13 used; Node v24
@@ -38,4 +43,5 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 
 ## Log
 - 2026-12-16: Read PROJECT_GUIDE.md; created PRD, ARCHITECTURE, PHASES, MEMORY docs.
+- 2026-12-16: Scope switched to full PlantVillage (38 classes); guide, PRD, ARCHITECTURE, PHASES, config updated.
 - 2026-12-16: Phase 0 complete. Skeleton + config pushed to GitHub. venv installed (needed curl-resumed TF wheel and D: temp dirs because C: is full).

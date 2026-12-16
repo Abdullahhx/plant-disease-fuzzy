@@ -10,3 +10,7 @@ One line per decision, so the report can explain it later.
 | 2026-12-16 | Data | Commit split CSVs, not images | Same test set for every teammate and experiment |
 | 2026-12-16 | Fuzzy | Keep overlapping rules 1 and 4 | Low confidence pushes severity up (do not under-warn) |
 | 2026-12-16 | Fuzzy | Healthy with confidence ≥ 0.80 skips fuzzy | Guide special case; threshold is tunable in config.py |
+| 2026-12-16 | Scope | Full PlantVillage, 38 classes / 14 crops instead of tomato only | Broader demo; same dataset download; segmentation and fuzzy are crop-agnostic |
+| 2026-12-16 | Classifier | "Unsure" when top confidence < 0.60 (to be tuned) | A closed-set classifier always picks a class; this flags likely unsupported plants |
+| 2026-12-16 | Data | Class weights on | Class sizes range ~150 to ~5,500 images |
+| 2026-12-16 | Data | PlantDoc not used | Label mismatch; field photos break colour segmentation; time |

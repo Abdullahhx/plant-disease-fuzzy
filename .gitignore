@@ -3,6 +3,8 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+data/outside/*
+!data/outside/README.md
 # data/splits/*.csv IS committed (small, keeps the test set fixed for everyone)
 
 # Large model files
