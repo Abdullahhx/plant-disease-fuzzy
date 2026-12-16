@@ -18,3 +18,4 @@ One line per decision, so the report can explain it later.
 | 2026-12-16 | Model | Augmentation + Rescaling layers inside the model | Saved .keras contains all preprocessing; app feeds raw 224x224 RGB |
 | 2026-12-16 | Model | BatchNorm kept frozen during fine-tuning (base called with training=False) | Keras transfer-learning guide; avoids destroying pretrained statistics |
 | 2026-12-16 | Evaluation | Unsure threshold chosen from validation-set confidence table, never test | No tuning on test set |
+| 2026-12-16 | Classifier | Keep UNSURE_CONFIDENCE = 0.60 | Val set: flags 3.5% of images, catches 43% of wrong predictions, accuracy on kept 97.4%; 0.7 would flag 5.6% of valid leaves |

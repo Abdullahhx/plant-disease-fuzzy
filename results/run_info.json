@@ -1,0 +1,20 @@
+{
+  "tensorflow": "2.21.0",
+  "gpus": [
+    "/physical_device:GPU:0",
+    "/physical_device:GPU:1"
+  ],
+  "minutes": 41.1,
+  "num_classes": 38,
+  "images": {
+    "train": 38013,
+    "val": 8146,
+    "test": 8146
+  },
+  "epochs_run": {
+    "Baseline CNN": 8,
+    "MobileNetV2 frozen": 5,
+    "MobileNetV2 fine-tune": 5
+  },
+  "smoke_test": false
+}

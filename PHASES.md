@@ -23,11 +23,11 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 ## Phase 2: Classifier (Kaggle GPU)
 - [x] `src/model.py` (MobileNetV2 + baseline CNN)
 - [x] `src/train.py` + `notebooks/02_train_classifier_kaggle.ipynb` (Kaggle-ready; smoke-tested locally)
-- [ ] Train baseline CNN (few epochs)
-- [ ] Train MobileNetV2 phase 1 (frozen) and phase 2 (fine-tune)
-- [x] `src/evaluate.py` written; [ ] results produced: metrics, confusion matrix, curves, comparison table → `results/`
-- [ ] Tune `UNSURE_CONFIDENCE` on validation set + outside set
-- [ ] Download `models/mobilenetv2_plantvillage.keras` + `models/class_names.json`
+- [x] Train baseline CNN (few epochs)
+- [x] Train MobileNetV2 phase 1 (frozen) and phase 2 (fine-tune)
+- [x] `src/evaluate.py` written; [x] results produced (Kaggle, 41 min): metrics, confusion matrix, curves, comparison table → `results/`
+- [x] Tune `UNSURE_CONFIDENCE` on validation set (kept 0.60) [ ] re-check with outside set
+- [x] Download `models/mobilenetv2_plantvillage.keras` + `models/class_names.json`
 **Done when:** test metrics table for all 3 models is saved.
 
 ## Phase 3: Segmentation

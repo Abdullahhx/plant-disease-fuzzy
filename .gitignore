@@ -34,3 +34,4 @@ frontend/.env
 Thumbs.db
 .vscode/
 .idea/
+plant_disease_outputs/
