@@ -23,3 +23,7 @@ One line per decision, so the report can explain it later.
 | 2026-12-16 | Segmentation | Blue/purple hues (H 100–165) never leaf; saturation ≥ 75 always counts as leaf | Removes shadows on purple backgrounds; keeps dead brown tissue that is close to background colour |
 | 2026-12-16 | Segmentation | Yellow (chlorotic) tissue counts as infected; healthy = H 35–85 | Yellowing is a symptom; consequence: strongly yellowed leaves get very high % (e.g. Septoria 89%) |
 | 2026-12-16 | Segmentation | Known weak cases: Apple scab (olive spots ≈ green), yellow-green YLCV leaves | Colour-only method; state in report limitations |
+| 2026-12-16 | Fuzzy | Label = output set with highest membership at the centroid score | Consistent with the score shown in the gauge; ties near 3.5/6.5 resolve to the closer set |
+| 2026-12-16 | Fuzzy | New ControlSystemSimulation per call; ControlSystem built once | Simulation objects keep state, so one per request is safe for the API |
+| 2026-12-16 | Fuzzy | "Recheck" note shown only when its rule fires with strength ≥ 0.2 | Avoids warning on a tiny, meaningless rule activation |
+| 2026-12-16 | Fuzzy | Fuzzy vs crisp: differs only near boundaries (21% → Mild 3.3, 51% → Moderate 5.2) | Smooth transition instead of a jump at 20%/50%; see results/fuzzy_vs_crisp.csv |

@@ -1,0 +1,21 @@
+infected_pct,confidence,crisp_label,fuzzy_score,fuzzy_label,note
+5,0.95,Mild,1.56,Mild,
+5,0.6,Mild,2.68,Mild,
+15,0.95,Mild,1.69,Mild,
+15,0.6,Mild,3.01,Mild,
+19,0.95,Mild,2.69,Mild,
+19,0.6,Mild,3.3,Mild,
+21,0.95,Moderate,3.29,Mild,
+21,0.6,Moderate,3.37,Mild,Low confidence: recheck with another photo.
+30,0.95,Moderate,5.0,Moderate,
+30,0.6,Moderate,5.0,Moderate,Low confidence: recheck with another photo.
+45,0.95,Moderate,5.0,Moderate,
+45,0.6,Moderate,5.0,Moderate,Low confidence: recheck with another photo.
+49,0.95,Moderate,5.0,Moderate,
+49,0.6,Moderate,5.0,Moderate,Low confidence: recheck with another photo.
+51,0.95,Severe,5.24,Moderate,
+51,0.6,Severe,5.24,Moderate,Low confidence: recheck with another photo.
+60,0.95,Severe,7.17,Severe,
+60,0.6,Severe,7.17,Severe,Low confidence: recheck with another photo.
+80,0.95,Severe,8.44,Severe,
+80,0.6,Severe,8.44,Severe,

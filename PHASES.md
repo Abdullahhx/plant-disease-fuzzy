@@ -38,9 +38,9 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** tests pass and grid looks sensible.
 
 ## Phase 4: Fuzzy system
-- [ ] `src/fuzzy_severity.py` (MFs, 6 rules, centroid, label, rules fired, advice)
-- [ ] Sanity tests: `tests/test_fuzzy.py`
-- [ ] MF plots + fuzzy vs hard-threshold comparison table → `results/`
+- [x] `src/fuzzy_severity.py` (MFs, 6 rules, centroid, label, rules fired, advice)
+- [x] Sanity tests: `tests/test_fuzzy.py`
+- [x] MF plots + fuzzy vs hard-threshold comparison table → `results/`
 **Done when:** tests pass and comparison table is saved.
 
 ## Phase 5: Pipeline + Backend
