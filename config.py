@@ -88,8 +88,12 @@ BASELINE_LR = 1e-3
 # Starting values: tune on sample images in notebook 03 and log changes in
 # results/decisions.md.
 # ---------------------------------------------------------------------------
-LEAF_SAT_MIN = 40            # background is low-saturation (grey/white)
-LEAF_VAL_MIN = 30            # ignore very dark background / shadows
+BORDER_WIDTH = 6             # px of image border used to estimate background colour
+BG_SAT_MAX = 60              # border pixels below this saturation count as background
+LEAF_AB_DIST_MIN = 14        # Lab colour distance from background to count as leaf
+LEAF_SAT_STRONG = 75         # ...or saturation at least this (dead brown tissue)
+LEAF_HUE_EXCLUDE = (100, 165)  # blue/purple hues = background or shadow, never leaf
+LEAF_VAL_MIN = 30            # ignore pure black pixels
 HEALTHY_HUE_MIN = 35
 HEALTHY_HUE_MAX = 85
 HEALTHY_SAT_MIN = 40

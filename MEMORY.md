@@ -12,7 +12,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 ## Current status
 - **Date:** 2026-12-16
 - **Deadline:** 2026-12-17
-- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Phase 2 DONE (trained on Kaggle, 41 min, TF 2.21; loads fine locally in TF 2.22, 10/10 spot check). Next: Phases 3–6 (segmentation, fuzzy, pipeline+backend, frontend).
+- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Phase 2 DONE (trained on Kaggle, 41 min, TF 2.21; loads fine locally in TF 2.22, 10/10 spot check). Phase 3 (segmentation) DONE. Next: Phase 4 fuzzy, then 5 pipeline+backend, 6 frontend.
 - **Test results (8,146 images):** Baseline CNN acc 71.7% / macro F1 69.6%; MobileNetV2 frozen 93.1% / 90.9%; **fine-tuned 95.9% / 94.8%**. Weakest classes: Potato healthy, Tomato Target Spot, Tomato Early blight, Corn Cercospora. Val loss still falling at last epoch → more fine-tune epochs could add ~1–2% if time allows.
 - **Dataset:** `data/raw/PlantLeafDisease/color/` (38 folders, 54,305 images, smallest Potato___healthy 152, largest Orange citrus greening 5,507). Split CSVs in `data/splits/` (paths relative to RAW_DIR), `models/class_names.json` saved.
 - **Model input convention:** loaders give float32 0..255 images at 224x224; the model contains augmentation + MobileNetV2 preprocess layers, so inference feeds raw resized RGB.
@@ -47,6 +47,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 
 ## Log
 - 2026-12-16: Read PROJECT_GUIDE.md; created PRD, ARCHITECTURE, PHASES, MEMORY docs.
+- 2026-12-16: Phase 3 done: Lab-colour leaf mask (background colour from border, shadows excluded), HSV green = healthy; 6 tests pass.
 - 2026-12-16: Phase 2 done: Kaggle training results in models/ (not committed, large) and results/ (committed). User's downloaded copy is in plant_disease_outputs/ (git-ignored).
 - 2026-12-16: Phase 1 done: split created and committed (train 38,013 / val 8,146 / test 8,146).
 - 2026-12-16: Scope switched to full PlantVillage (38 classes); guide, PRD, ARCHITECTURE, PHASES, config updated.

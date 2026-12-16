@@ -31,10 +31,10 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** test metrics table for all 3 models is saved.
 
 ## Phase 3: Segmentation
-- [ ] `src/segmentation.py` (leaf mask, infected mask, %, overlay)
-- [ ] Tune HSV thresholds on samples per disease, record in `config.py` + `results/decisions.md`
-- [ ] Sanity tests: `tests/test_segmentation.py` (green ≈ 0%, brown high)
-- [ ] Sample grid (original / mask / overlay) → `results/`
+- [x] `src/segmentation.py` (leaf mask, infected mask, %, overlay)
+- [x] Tune thresholds on validation samples, record in `config.py` + `results/decisions.md`
+- [x] Sanity tests: `tests/test_segmentation.py` (6 pass)
+- [x] Sample grid → `results/segmentation_samples.png`; manual-check sheet → `results/manual_check_sheet.png` + `manual_check.csv` (team fills in, Phase 7)
 **Done when:** tests pass and grid looks sensible.
 
 ## Phase 4: Fuzzy system

@@ -1,0 +1,13 @@
+id,filepath,label,algorithm_pct,member1_pct,member2_pct,member3_pct,member4_pct,member1_severity,member2_severity,member3_severity,member4_severity
+1,Tomato___Late_blight/fa524c8c-e08d-43ee-9f33-3bd2bf9b09f5___GHLB2 Leaf 8686.JPG,Tomato___Late_blight,12.61,,,,,,,,
+2,Tomato___Tomato_Yellow_Leaf_Curl_Virus/1a799611-3397-4cce-843f-f62058b5a1e4___YLCV_GCREC 2424.JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,5.51,,,,,,,,
+3,Orange___Haunglongbing_(Citrus_greening)/3761ae68-5bd3-41af-8879-c0cf120ed8c3___CREC_HLB 4041.JPG,Orange___Haunglongbing_(Citrus_greening),38.84,,,,,,,,
+4,Orange___Haunglongbing_(Citrus_greening)/5e86f5a4-2ba1-4848-8611-40dfc85c193a___CREC_HLB 4018.JPG,Orange___Haunglongbing_(Citrus_greening),8.53,,,,,,,,
+5,Tomato___Septoria_leaf_spot/0b6a9374-858d-49ce-8a94-ab57c957718c___Matt.S_CG 2488.JPG,Tomato___Septoria_leaf_spot,89.51,,,,,,,,
+6,Tomato___Tomato_Yellow_Leaf_Curl_Virus/1caa682c-2a12-483d-96a3-a9548428fb27___YLCV_GCREC 5497.JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,1.97,,,,,,,,
+7,Tomato___Tomato_Yellow_Leaf_Curl_Virus/8e5b411c-8867-4c6d-bf02-fec00e9941d6___UF.GRC_YLCV_Lab 01682.JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,4.72,,,,,,,,
+8,Tomato___Tomato_Yellow_Leaf_Curl_Virus/1cc29336-a8cb-466f-a585-997f2cf8f2a3___UF.GRC_YLCV_Lab 01632.JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,7.6,,,,,,,,
+9,Tomato___Early_blight/0e03c87e-b43f-4cfe-a837-71306c68f4c0___RS_Erly.B 7733.JPG,Tomato___Early_blight,15.8,,,,,,,,
+10,Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/7eb0dd89-22d2-4ce0-9db0-76cc5b048927___FAM_L.Blight 4865.JPG,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),45.29,,,,,,,,
+11,Potato___Early_blight/467991cb-4b55-4b00-9b18-7ff5efdd7adf___RS_Early.B 7290.JPG,Potato___Early_blight,9.83,,,,,,,,
+12,Potato___Late_blight/0051e5e8-d1c4-4a84-bf3a-a426cdad6285___RS_LB 4640.JPG,Potato___Late_blight,38.72,,,,,,,,
