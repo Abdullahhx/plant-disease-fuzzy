@@ -75,7 +75,7 @@ Expected folder layout after download:
 
 ```
 data/
-  raw/PlantVillage/Apple___Apple_scab/...   (all 38 class folders)
+  raw/PlantLeafDisease/color/Apple___Apple_scab/...   (all 38 class folders)
   splits/{train,val,test}.csv
   outside/                                  (small sanity set)
   processed/

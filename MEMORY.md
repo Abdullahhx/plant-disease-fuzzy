@@ -12,7 +12,9 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 ## Current status
 - **Date:** 2026-12-16
 - **Deadline:** 2026-12-17
-- **Current phase:** Phase 0 DONE. Next: Phase 1 (user downloading dataset) and Phases 3–6 (can be built without data).
+- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Next: Phase 2 (Colab training notebook) + Phases 3–6.
+- **Dataset:** `data/raw/PlantLeafDisease/color/` (38 folders, 54,305 images, smallest Potato___healthy 152, largest Orange citrus greening 5,507). Split CSVs in `data/splits/` (paths relative to RAW_DIR), `models/class_names.json` saved.
+- **Model input convention:** loaders give float32 0..255 images at 224x224; the model contains augmentation + MobileNetV2 preprocess layers, so inference feeds raw resized RGB.
 - **Built so far:** planning docs, folder skeleton, .gitignore, requirements.txt, config.py, README draft, results/decisions.md, `.venv` with all packages. Pushed to GitHub `main`.
 - **GitHub:** https://github.com/Abdullahhx/plant-disease-fuzzy (local git user.name is `taniaseed9`, not yet confirmed by user)
 
@@ -28,7 +30,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 | 2026-12-16 | Test data = held-out stratified 15% of PlantVillage (~8,150) + small outside sanity set | Fair, fixed test set; outside set demos "Unsure" |
 
 ## Open questions (ask the user)
-- [ ] Full PlantVillage (all 38 folders) downloaded into data/raw/PlantVillage/? (user told how, waiting)
+- [x] Full PlantVillage downloaded → data/raw/PlantLeafDisease/color/
 - [ ] Is the instructor OK with scope change from tomato-only to 14 crops? (user to confirm with group)
 - [ ] Training on Colab or a local NVIDIA GPU?
 - [ ] Are teammates doing any part, or is Claude building everything?
@@ -43,5 +45,6 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 
 ## Log
 - 2026-12-16: Read PROJECT_GUIDE.md; created PRD, ARCHITECTURE, PHASES, MEMORY docs.
+- 2026-12-16: Phase 1 done: split created and committed (train 38,013 / val 8,146 / test 8,146).
 - 2026-12-16: Scope switched to full PlantVillage (38 classes); guide, PRD, ARCHITECTURE, PHASES, config updated.
 - 2026-12-16: Phase 0 complete. Skeleton + config pushed to GitHub. venv installed (needed curl-resumed TF wheel and D: temp dirs because C: is full).

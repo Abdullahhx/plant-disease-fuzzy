@@ -22,7 +22,7 @@ pip install -r requirements.txt
 PlantVillage, all 38 classes (14 crops: Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Pepper, Potato, Raspberry, Soybean, Squash, Strawberry, Tomato). Images are not committed to Git.
 
 1. Download `abdallahalidev/plantvillage-dataset` from Kaggle.
-2. Copy all 38 class folders from its `color` folder into `data/raw/PlantVillage/`.
+2. Copy all 38 class folders from its `color` folder into `data/raw/PlantLeafDisease/color/`.
 3. Run the split script (Phase 1) to create `data/splits/{train,val,test}.csv` (70/15/15, stratified, seed 42). The CSVs are committed so everyone uses the same test set.
 
 ## Running the demo

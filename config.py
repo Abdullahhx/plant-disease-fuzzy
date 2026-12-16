@@ -10,7 +10,10 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
-RAW_DIR = DATA_DIR / "raw" / "PlantVillage"      # one sub-folder per class
+# Kaggle "abdallahalidev/plantvillage-dataset", its "color" folder:
+# one sub-folder per class (38 folders, 54,305 images).
+RAW_DIR = DATA_DIR / "raw" / "PlantLeafDisease" / "color"
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 PROCESSED_DIR = DATA_DIR / "processed"
 SPLITS_DIR = DATA_DIR / "splits"                 # train.csv / val.csv / test.csv
 MODELS_DIR = ROOT_DIR / "models"

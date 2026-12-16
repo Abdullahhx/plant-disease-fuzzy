@@ -14,9 +14,9 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** `python -c "import tensorflow, cv2, skfuzzy, fastapi"` works.
 
 ## Phase 1: Data
-- [ ] Download PlantVillage (Kaggle `abdallahalidev/plantvillage-dataset`, `color` folder), copy **all 38 class folders** → `data/raw/PlantVillage/` (save download to D:, C: is full)
-- [ ] `src/data_utils.py`: read classes, save `models/class_names.json`, stratified 70/15/15 split, seed 42, save `data/splits/*.csv`, class weights
-- [ ] Class counts table + sample grid → `results/`
+- [x] Download PlantVillage (Kaggle `abdallahalidev/plantvillage-dataset`, `color` folder), copy **all 38 class folders** → `data/raw/PlantLeafDisease/color/` (save download to D:, C: is full)
+- [x] `src/data_utils.py`: read classes, save `models/class_names.json`, stratified 70/15/15 split, seed 42, save `data/splits/*.csv`, class weights → 54,305 images: train 38,013 / val 8,146 / test 8,146
+- [x] Class counts table + chart → `results/class_counts.csv`, `results/class_counts.png`
 - [ ] Collect 10–20 outside images (own photos / web, incl. unsupported plants) → `data/outside/`
 **Done when:** split CSVs exist and class counts are recorded.
 
