@@ -91,7 +91,7 @@ Note: rules 1 and 4 overlap on purpose; centroid blends them, so low confidence 
   "disease": "Tomato___Early_blight",
   "disease_display": "Tomato - Early blight",
   "confidence": 0.96,
-  "top3": [{"label": "...", "prob": 0.96}],
+  "top3": [{"label": "...", "label_display": "...", "prob": 0.96}],
   "infected_pct": 34.2,
   "severity_score": 6.2,
   "severity_label": "Mild | Moderate | Severe | None | Unsure",
@@ -101,15 +101,19 @@ Note: rules 1 and 4 overlap on purpose; centroid blends them, so low confidence 
     "area_memberships": {"Low": 0.0, "Medium": 0.6, "High": 0.3},
     "rules_fired": [{"rule": "IF ...", "strength": 0.6}]
   },
-  "overlay_png_base64": "data:image/png;base64,..."
+  "overlay_png_base64": "data:image/png;base64,...",
+  "disclaimer": "Educational project, not professional agronomy advice."
 }
 ```
-"Unsure" → `severity_score`, `fuzzy` are null and `note` explains. `note` also carries the rule-5 "recheck" flag.
+"Unsure" → `severity_score`, `fuzzy`, `infected_pct` are null and `note` explains; overlay is the plain resized photo.
+"None" (healthy, conf ≥ 0.80) → `severity_score` 0, `fuzzy` null, `infected_pct` still reported.
+`fuzzy` also carries `confidence_memberships` and `severity_memberships`. `note` also carries the rule-5 "recheck" flag.
 Errors: 400 `{"detail": "..."}` for bad type/size, 500 for unexpected failures.
-Other endpoints: `GET /health` → `{"status":"ok"}`, `GET /fuzzy/config` → MF params + rules.
+Other endpoints: `GET /health` → `{"status":"ok","model_loaded":true,"num_classes":38}`, `GET /fuzzy/config` → MF params + rules.
 
 ## 7. Runtime
-- Backend: `uvicorn backend.main:app --reload --port 8000` (repo root). CORS for `http://localhost:5173`.
+- Backend: `.venv\\Scripts\\python.exe -m uvicorn backend.main:app --port 8000` (repo root). Swagger UI at /docs. ~0.3 s per prediction on CPU.
+- `src/pipeline.py` sets `TF_ENABLE_ONEDNN_OPTS=0` before importing TensorFlow (oneDNN made inference 25x slower on the dev laptop). CORS for `http://localhost:5173`.
 - Frontend: `cd frontend && npm install && npm run dev`. `VITE_API_URL=http://localhost:8000`, `VITE_USE_MOCK=true|false`.
 - `run_demo.bat` / `run_demo.sh` start both.
 

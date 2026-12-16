@@ -27,3 +27,8 @@ One line per decision, so the report can explain it later.
 | 2026-12-16 | Fuzzy | New ControlSystemSimulation per call; ControlSystem built once | Simulation objects keep state, so one per request is safe for the API |
 | 2026-12-16 | Fuzzy | "Recheck" note shown only when its rule fires with strength ≥ 0.2 | Avoids warning on a tiny, meaningless rule activation |
 | 2026-12-16 | Fuzzy | Fuzzy vs crisp: differs only near boundaries (21% → Mild 3.3, 51% → Moderate 5.2) | Smooth transition instead of a jump at 20%/50%; see results/fuzzy_vs_crisp.csv |
+| 2026-12-16 | Pipeline | Disable TensorFlow oneDNN (TF_ENABLE_ONEDNN_OPTS=0) for local inference | MobileNetV2 call took 4.7 s with oneDNN on i5-8265U, 0.19 s without; same outputs |
+| 2026-12-16 | Pipeline | Unsure: no segmentation/fuzzy, infected_pct null; healthy ≥ 0.80: score 0, infected % still shown | Do not grade severity of a leaf we cannot identify; healthy % is a useful sanity display |
+| 2026-12-16 | Pipeline | Apply EXIF rotation before resizing | Phone photos are often stored sideways |
+| 2026-12-16 | API | Model loaded once in FastAPI lifespan + warm-up call; prediction runs in a threadpool | First TF call is slow; CPU work must not block the event loop |
+| 2026-12-16 | Evaluation | Pipeline spot check: 57/60 random test images correct, 3 flagged Unsure | Consistent with 95.9% test accuracy |

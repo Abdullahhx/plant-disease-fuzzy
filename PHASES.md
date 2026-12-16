@@ -44,9 +44,9 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** tests pass and comparison table is saved.
 
 ## Phase 5: Pipeline + Backend
-- [ ] `src/pipeline.py` `predict()` (Unsure + Healthy special cases)
-- [ ] `backend/schemas.py`, `backend/main.py` (lifespan load + warm-up, /health, /predict, /fuzzy/config, CORS, validation)
-- [ ] Test with curl / Swagger UI at `http://localhost:8000/docs`
+- [x] `src/pipeline.py` `predict()` (Unsure + Healthy special cases)
+- [x] `backend/schemas.py`, `backend/main.py` (lifespan load + warm-up, /health, /predict, /fuzzy/config, CORS, validation)
+- [x] Test with curl / Swagger UI at `http://localhost:8000/docs`
 **Done when:** `/predict` returns the contract JSON for a real image.
 
 ## Phase 6: Frontend
