@@ -58,10 +58,10 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** UI works in mock mode, then against the real API.
 
 ## Phase 7: Integration + evaluation
-- [ ] `run_demo.bat` / `run_demo.sh`
-- [ ] End-to-end test on every sample + 2–3 outside images
+- [x] `run_demo.bat` / `run_demo.sh`
+- [~] End-to-end test on every sample (done: all 7 samples correct) + 2–3 outside images (needs team photos in data/outside/)
 - [ ] Manual checks (reduced to ~10 leaves): infected % by eye vs algorithm; severity agreement
-- [ ] README with setup, dataset download, run steps
+- [x] README with setup, dataset download, run steps
 **Done when:** demo runs from one script and README is complete.
 
 ## Phase 8: Report, slides, recording
