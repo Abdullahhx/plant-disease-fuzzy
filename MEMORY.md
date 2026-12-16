@@ -12,7 +12,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 ## Current status
 - **Date:** 2026-12-16
 - **Deadline:** 2026-12-17
-- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Next: Phase 2 (Colab training notebook) + Phases 3–6.
+- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Phase 2 code DONE + smoke-tested; WAITING for user to run `notebooks/02_train_classifier_kaggle.ipynb` on Kaggle and put `models/` + `results/` from `plant_disease_outputs.zip` into repo root. Next for Claude: Phases 3–6.
 - **Dataset:** `data/raw/PlantLeafDisease/color/` (38 folders, 54,305 images, smallest Potato___healthy 152, largest Orange citrus greening 5,507). Split CSVs in `data/splits/` (paths relative to RAW_DIR), `models/class_names.json` saved.
 - **Model input convention:** loaders give float32 0..255 images at 224x224; the model contains augmentation + MobileNetV2 preprocess layers, so inference feeds raw resized RGB.
 - **Built so far:** planning docs, folder skeleton, .gitignore, requirements.txt, config.py, README draft, results/decisions.md, `.venv` with all packages. Pushed to GitHub `main`.
@@ -22,7 +22,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 | Date | Decision | Reason |
 |---|---|---|
 | 2026-12-16 | Compress 4-week plan into one day, follow PHASES.md | Deadline is tomorrow |
-| 2026-12-16 | Train on Google Colab GPU, run inference locally on CPU | TensorFlow on native Windows is CPU-only |
+| 2026-12-16 | Train on **Kaggle** GPU (not Colab), run inference locally on CPU | Dataset attaches directly, background "Save & Run All", TF on Windows is CPU-only |
 | 2026-12-16 | Keep fuzzy rules 1 and 4 overlapping; explain in report | Centroid blends them so low confidence raises severity |
 | 2026-12-16 | **Scope changed: full PlantVillage, 38 classes / 14 crops** (was tomato only) | User wants more than one plant; "any leaf" is impossible, explained to user |
 | 2026-12-16 | Add "Unsure" (conf < UNSURE_CONFIDENCE) + `note` field in API | Catch unsupported plants; also carries rule-5 recheck flag |
@@ -41,6 +41,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 - Python: use `.venv\Scripts\python.exe` (Python 3.13, TensorFlow 2.22.0, OpenCV 5.1, skfuzzy 0.5, FastAPI 0.168). Python 3.14 also installed but not used.
 - Node.js v24. `gh` CLI not installed.
 - **C: drive is almost full (~400 MB free).** For any pip install set `TMP`/`TEMP`/`PIP_CACHE_DIR` to D: (e.g. `D:/pip_tmp`, `D:/pip_cache`). Same risk for npm: set npm cache to D: if needed.
+- **PC has 8 GB RAM, ~1.8 GB free** (page file on full C: can't grow) → local training OOMs at batch 32; local smoke test works with `--batch-size 8`. Never train locally.
 - Network drops large downloads (TF wheel failed via pip at ~195 MB); use `curl -C -` resume loops for big files.
 
 ## Log

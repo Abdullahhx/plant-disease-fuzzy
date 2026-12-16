@@ -14,3 +14,7 @@ One line per decision, so the report can explain it later.
 | 2026-12-16 | Classifier | "Unsure" when top confidence < 0.60 (to be tuned) | A closed-set classifier always picks a class; this flags likely unsupported plants |
 | 2026-12-16 | Data | Class weights on | Class sizes range ~150 to ~5,500 images |
 | 2026-12-16 | Data | PlantDoc not used | Label mismatch; field photos break colour segmentation; time |
+| 2026-12-16 | Training | Kaggle notebook instead of Colab | Dataset attaches directly; background commit runs survive closing the browser |
+| 2026-12-16 | Model | Augmentation + Rescaling layers inside the model | Saved .keras contains all preprocessing; app feeds raw 224x224 RGB |
+| 2026-12-16 | Model | BatchNorm kept frozen during fine-tuning (base called with training=False) | Keras transfer-learning guide; avoids destroying pretrained statistics |
+| 2026-12-16 | Evaluation | Unsure threshold chosen from validation-set confidence table, never test | No tuning on test set |

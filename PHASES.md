@@ -20,12 +20,12 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 - [ ] Collect 10–20 outside images (own photos / web, incl. unsupported plants) → `data/outside/`
 **Done when:** split CSVs exist and class counts are recorded.
 
-## Phase 2: Classifier (Colab GPU)
-- [ ] `src/model.py` (MobileNetV2 + baseline CNN)
-- [ ] `src/train.py` + `notebooks/02_train_classifier.ipynb` (Colab-ready, checkpoints to Drive)
+## Phase 2: Classifier (Kaggle GPU)
+- [x] `src/model.py` (MobileNetV2 + baseline CNN)
+- [x] `src/train.py` + `notebooks/02_train_classifier_kaggle.ipynb` (Kaggle-ready; smoke-tested locally)
 - [ ] Train baseline CNN (few epochs)
 - [ ] Train MobileNetV2 phase 1 (frozen) and phase 2 (fine-tune)
-- [ ] `src/evaluate.py`: metrics, confusion matrix, curves, comparison table → `results/`
+- [x] `src/evaluate.py` written; [ ] results produced: metrics, confusion matrix, curves, comparison table → `results/`
 - [ ] Tune `UNSURE_CONFIDENCE` on validation set + outside set
 - [ ] Download `models/mobilenetv2_plantvillage.keras` + `models/class_names.json`
 **Done when:** test metrics table for all 3 models is saved.

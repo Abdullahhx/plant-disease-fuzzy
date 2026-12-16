@@ -99,13 +99,17 @@ def compute_class_weights(train_df: pd.DataFrame, classes: list[str]) -> dict[in
 # 3. tf.data loaders (used by train.py / evaluate.py, also on Colab)
 # ---------------------------------------------------------------------------
 def make_dataset(split_df: pd.DataFrame, classes: list[str], raw_dir: Path = config.RAW_DIR,
-                 training: bool = False, batch_size: int = config.BATCH_SIZE):
+                 training: bool = False, batch_size: int = config.BATCH_SIZE,
+                 cache: bool = False):
     """Build a tf.data.Dataset of (image, one_hot_label).
 
-    Images are float32 in 0..255, size IMG_SIZE x IMG_SIZE. The model itself
-    applies MobileNetV2 preprocessing, so the same raw image works at inference.
-    Augmentation is NOT applied here; it is a layer inside the model (only
-    active during training).
+    Images come out as float32 in 0..255, size IMG_SIZE x IMG_SIZE. The model
+    itself applies augmentation (training only) and MobileNetV2 preprocessing,
+    so at inference we feed the same kind of raw resized image.
+
+    cache=True keeps the decoded, resized images in RAM as uint8 (~5.7 GB for
+    the train split), so JPEG decoding happens only in the first epoch.
+    Use it on Kaggle (30 GB RAM), not on a small laptop.
     """
     import tensorflow as tf
 
@@ -117,14 +121,21 @@ def make_dataset(split_df: pd.DataFrame, classes: list[str], raw_dir: Path = con
         img = tf.io.read_file(path)
         img = tf.io.decode_image(img, channels=3, expand_animations=False)
         img = tf.image.resize(img, (config.IMG_SIZE, config.IMG_SIZE))
-        img = tf.cast(img, tf.float32)
-        return img, tf.one_hot(label, len(classes))
+        img = tf.cast(tf.clip_by_value(tf.round(img), 0, 255), tf.uint8)
+        return img, label
+
+    def _to_model_input(img, label):
+        return tf.cast(img, tf.float32), tf.one_hot(label, len(classes))
 
     ds = tf.data.Dataset.from_tensor_slices((paths, labels))
-    if training:
-        ds = ds.shuffle(len(paths), seed=config.SEED, reshuffle_each_iteration=True)
     ds = ds.map(_load, num_parallel_calls=tf.data.AUTOTUNE)
-    return ds.batch(batch_size).prefetch(tf.data.AUTOTUNE)
+    if cache:
+        ds = ds.cache()
+    if training:
+        ds = ds.shuffle(min(len(paths), 10000), seed=config.SEED,
+                        reshuffle_each_iteration=True)
+    ds = ds.batch(batch_size).map(_to_model_input, num_parallel_calls=tf.data.AUTOTUNE)
+    return ds.prefetch(tf.data.AUTOTUNE)
 
 
 # ---------------------------------------------------------------------------
