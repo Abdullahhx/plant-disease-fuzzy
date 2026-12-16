@@ -12,8 +12,9 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 ## Current status
 - **Date:** 2026-12-16
 - **Deadline:** 2026-12-17
-- **Current phase:** Phase 0 (not started)
-- **Built so far:** only planning docs (PROJECT_GUIDE, PRD, ARCHITECTURE, PHASES, MEMORY). No code, no dataset, no model.
+- **Current phase:** Phase 0 DONE. Next: Phase 1 (user downloading dataset) and Phases 3–6 (can be built without data).
+- **Built so far:** planning docs, folder skeleton, .gitignore, requirements.txt, config.py, README draft, results/decisions.md, `.venv` with all packages. Pushed to GitHub `main`.
+- **GitHub:** https://github.com/Abdullahhx/plant-disease-fuzzy (local git user.name is `taniaseed9`, not yet confirmed by user)
 
 ## Decisions
 | Date | Decision | Reason |
@@ -26,11 +27,15 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 - [ ] Is PlantVillage tomato data already downloaded? Kaggle access?
 - [ ] Training on Colab or a local NVIDIA GPU?
 - [ ] Are teammates doing any part, or is Claude building everything?
-- [ ] Python version installed locally? Node.js installed?
+- [x] Python version installed locally? Node.js installed? → 3.13 used; Node v24
 
 ## Environment notes
 - OS: Windows 11, workspace `d:\Pant Leaf Disease`
-- Not a git repo yet (Phase 0 creates it)
+- Python: use `.venv\Scripts\python.exe` (Python 3.13, TensorFlow 2.22.0, OpenCV 5.1, skfuzzy 0.5, FastAPI 0.168). Python 3.14 also installed but not used.
+- Node.js v24. `gh` CLI not installed.
+- **C: drive is almost full (~400 MB free).** For any pip install set `TMP`/`TEMP`/`PIP_CACHE_DIR` to D: (e.g. `D:/pip_tmp`, `D:/pip_cache`). Same risk for npm: set npm cache to D: if needed.
+- Network drops large downloads (TF wheel failed via pip at ~195 MB); use `curl -C -` resume loops for big files.
 
 ## Log
 - 2026-12-16: Read PROJECT_GUIDE.md; created PRD, ARCHITECTURE, PHASES, MEMORY docs.
+- 2026-12-16: Phase 0 complete. Skeleton + config pushed to GitHub. venv installed (needed curl-resumed TF wheel and D: temp dirs because C: is full).

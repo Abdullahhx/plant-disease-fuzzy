@@ -6,11 +6,11 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 ---
 
 ## Phase 0: Repo setup
-- [ ] `git init`, `.gitignore` (data/, models/*.h5, models/*.keras, __pycache__, node_modules/, frontend/dist/, .env)
-- [ ] Folder structure from guide Section 7
-- [ ] `requirements.txt`
-- [ ] `config.py` with all tunables
-- [ ] Python venv created and packages installed
+- [x] `git init`, `.gitignore` (data/, models/*.h5, models/*.keras, __pycache__, node_modules/, frontend/dist/, .env)
+- [x] Folder structure from guide Section 7
+- [x] `requirements.txt`
+- [x] `config.py` with all tunables
+- [x] Python venv created and packages installed (Python 3.13, TF 2.22) — DONE 2026-12-16
 **Done when:** `python -c "import tensorflow, cv2, skfuzzy, fastapi"` works.
 
 ## Phase 1: Data
