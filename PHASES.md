@@ -50,11 +50,11 @@ Training is the slowest step, so Phase 2 starts as early as possible and runs in
 **Done when:** `/predict` returns the contract JSON for a real image.
 
 ## Phase 6: Frontend
-- [ ] Vite React app in `frontend/`, `.env.example`
-- [ ] `api.js` with mock mode
-- [ ] Components: UploadBox, ResultCard, OverlayCompare, SeverityGauge, FuzzyPanel, AdviceBanner
-- [ ] Loading / error / empty states
-- [ ] Sample leaves in `public/samples/`
+- [x] Vite React app in `frontend/`, `.env.example`
+- [x] `api.js` with mock mode
+- [x] Components: UploadBox, ResultCard, OverlayCompare, SeverityGauge, FuzzyPanel, AdviceBanner
+- [x] Loading / error / empty states
+- [x] Sample leaves in `public/samples/` (7 test-set images, `?sample=<file>` auto-loads one)
 **Done when:** UI works in mock mode, then against the real API.
 
 ## Phase 7: Integration + evaluation

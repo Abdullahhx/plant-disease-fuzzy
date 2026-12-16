@@ -105,7 +105,7 @@ Note: rules 1 and 4 overlap on purpose; centroid blends them, so low confidence 
   "disclaimer": "Educational project, not professional agronomy advice."
 }
 ```
-"Unsure" → `severity_score`, `fuzzy`, `infected_pct` are null and `note` explains; overlay is the plain resized photo.
+"Unsure" when confidence < 0.60 **or** segmentation finds < 3% leaf (`MIN_LEAF_PCT`, `NO_LEAF_NOTE`) → `severity_score`, `fuzzy`, `infected_pct` are null and `note` explains; overlay is the plain resized photo.
 "None" (healthy, conf ≥ 0.80) → `severity_score` 0, `fuzzy` null, `infected_pct` still reported.
 `fuzzy` also carries `confidence_memberships` and `severity_memberships`. `note` also carries the rule-5 "recheck" flag.
 Errors: 400 `{"detail": "..."}` for bad type/size, 500 for unexpected failures.

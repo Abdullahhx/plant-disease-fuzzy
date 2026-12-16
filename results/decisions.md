@@ -32,3 +32,7 @@ One line per decision, so the report can explain it later.
 | 2026-12-16 | Pipeline | Apply EXIF rotation before resizing | Phone photos are often stored sideways |
 | 2026-12-16 | API | Model loaded once in FastAPI lifespan + warm-up call; prediction runs in a threadpool | First TF call is slow; CPU work must not block the event loop |
 | 2026-12-16 | Evaluation | Pipeline spot check: 57/60 random test images correct, 3 flagged Unsure | Consistent with 95.9% test accuracy |
+| 2026-12-16 | Pipeline | Extra Unsure rule: segmentation must find ≥ 3% leaf (MIN_LEAF_PCT) | Softmax always picks a class: plain grey image → "Corn healthy 99.9%". 3% flags 5/1500 (0.33%) real val leaves; catches blank/grey/white/checker images. Does NOT catch every non-leaf (a red disc on white → "Soybean healthy 89%"): report limitation |
+| 2026-12-16 | Frontend | FuzzyPanel redraws the clipped + aggregated output shape in the browser from /fuzzy/config + rules_fired | Shows the whole Mamdani chain (fuzzify → rules min → aggregate max → centroid) for the demo |
+| 2026-12-16 | Frontend | Unsure result shows the classifier's top class greyed out as "Best guess · not reliable" | A confident-looking diagnosis next to "Unsure" would mislead |
+| 2026-12-16 | Frontend | Sample leaves are test-set images the model classifies correctly, chosen to cover Mild / Moderate / Severe / healthy | Reliable live demo; never used for training or tuning |

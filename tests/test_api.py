@@ -66,6 +66,15 @@ def test_predict_real_image(client):
     assert body["fuzzy"]["rules_fired"]
 
 
+def test_blank_image_is_unsure(client):
+    # A plain grey picture: softmax still picks a class, but no leaf is found -> Unsure.
+    grey = np.full((224, 224, 3), 128, np.uint8)
+    body = client.post("/predict", files={"file": ("grey.png", _png(grey), "image/png")}).json()
+    assert body["severity_label"] == "Unsure"
+    assert body["severity_score"] is None and body["fuzzy"] is None and body["infected_pct"] is None
+    assert body["note"] == config.NO_LEAF_NOTE
+
+
 def test_rejects_wrong_type(client):
     r = client.post("/predict", files={"file": ("a.txt", b"hello", "text/plain")})
     assert r.status_code == 400

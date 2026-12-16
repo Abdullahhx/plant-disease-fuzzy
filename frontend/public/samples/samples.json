@@ -1,0 +1,30 @@
+[
+ {
+  "file": "tomato_early_blight.jpg",
+  "label": "Tomato - Early blight"
+ },
+ {
+  "file": "tomato_late_blight.jpg",
+  "label": "Tomato - Late blight"
+ },
+ {
+  "file": "tomato_healthy.jpg",
+  "label": "Tomato - healthy"
+ },
+ {
+  "file": "potato_late_blight.jpg",
+  "label": "Potato - Late blight"
+ },
+ {
+  "file": "apple_scab.jpg",
+  "label": "Apple - Apple scab"
+ },
+ {
+  "file": "corn_common_rust.jpg",
+  "label": "Corn (maize) - Common rust"
+ },
+ {
+  "file": "grape_black_rot.jpg",
+  "label": "Grape - Black rot"
+ }
+]

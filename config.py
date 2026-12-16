@@ -142,6 +142,14 @@ UNSURE_CONFIDENCE = 0.60
 UNSURE_NOTE = ("Not confident: this plant may not be one of the 14 supported "
                "crops. Try a clearer photo of a single leaf on a plain background.")
 
+# Second "Unsure" check: segmentation must find a leaf covering at least this % of the image.
+# The softmax classifier always picks one of 38 classes, even for a grey or white picture
+# (it said "Corn healthy 99.9%" for a plain grey image). Chosen on validation images:
+# 3% flags < 1% of real leaves (see results/decisions.md).
+MIN_LEAF_PCT = 3.0
+NO_LEAF_NOTE = ("No leaf was found in this image. Upload a photo of a single leaf "
+                "that fills most of the picture, on a plain background.")
+
 # Healthy prediction at or above this confidence skips fuzzy grading
 HEALTHY_SKIP_CONFIDENCE = 0.80
 

@@ -3,6 +3,7 @@
 Order (see ARCHITECTURE.md §6):
   1. Classify with MobileNetV2.
   2. confidence < UNSURE_CONFIDENCE      -> "Unsure" (no severity, ask for a better photo).
+     segmentation finds almost no leaf (< MIN_LEAF_PCT) -> "Unsure" too.
   3. healthy class and conf >= HEALTHY_SKIP_CONFIDENCE -> "None" (no fuzzy grading).
   4. Otherwise segment the infected area and grade it with the fuzzy system.
 
@@ -120,6 +121,13 @@ class Predictor:
             return result
 
         seg = segmentation.analyse(rgb)
+
+        # Step 2b: no leaf found -> the class prediction is meaningless (softmax always picks something).
+        if seg["leaf_pct"] < config.MIN_LEAF_PCT:
+            result.update(severity_label="Unsure", advice=fuzzy_severity.advice("Unsure"),
+                          note=config.NO_LEAF_NOTE, overlay_png_base64=to_png_data_url(rgb))
+            return result
+
         result["infected_pct"] = seg["infected_pct"]
         result["overlay_png_base64"] = to_png_data_url(seg["overlay"])
 

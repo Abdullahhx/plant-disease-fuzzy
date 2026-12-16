@@ -1,0 +1,56 @@
+{
+ "disease": "Tomato___Early_blight",
+ "disease_display": "Tomato - Early blight",
+ "confidence": 0.9609,
+ "top3": [
+  {
+   "label": "Tomato___Early_blight",
+   "label_display": "Tomato - Early blight",
+   "prob": 0.9609
+  },
+  {
+   "label": "Tomato___Bacterial_spot",
+   "label_display": "Tomato - Bacterial spot",
+   "prob": 0.0353
+  },
+  {
+   "label": "Tomato___Late_blight",
+   "label_display": "Tomato - Late blight",
+   "prob": 0.0032
+  }
+ ],
+ "infected_pct": 23.43,
+ "severity_score": 4.23,
+ "severity_label": "Moderate",
+ "advice": "Remove affected leaves, avoid overhead watering, consider a suitable fungicide or treatment for the detected disease.",
+ "note": null,
+ "fuzzy": {
+  "area_memberships": {
+   "Low": 0.1047,
+   "Medium": 0.3372,
+   "High": 0.0
+  },
+  "confidence_memberships": {
+   "Low": 0.0,
+   "Medium": 0.0,
+   "High": 1.0
+  },
+  "severity_memberships": {
+   "Mild": 0.0,
+   "Moderate": 0.6127,
+   "Severe": 0.0
+  },
+  "rules_fired": [
+   {
+    "rule": "IF area is Medium THEN severity is Moderate",
+    "strength": 0.337
+   },
+   {
+    "rule": "IF area is Low THEN severity is Mild",
+    "strength": 0.105
+   }
+  ]
+ },
+ "overlay_png_base64": null,
+ "disclaimer": "Educational project, not professional agronomy advice."
+}

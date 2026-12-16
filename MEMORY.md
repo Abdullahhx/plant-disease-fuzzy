@@ -12,7 +12,7 @@ Read this first in every new session, then [PHASES.md](PHASES.md). Update it at 
 ## Current status
 - **Date:** 2026-12-16
 - **Deadline:** 2026-12-17
-- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Phase 2 DONE (trained on Kaggle, 41 min, TF 2.21; loads fine locally in TF 2.22, 10/10 spot check). Phase 3 (segmentation) DONE. Phase 4 (fuzzy) DONE. Phase 5 (pipeline + FastAPI) DONE, 28 tests pass, ~0.3 s/prediction. Next: 6 frontend.
+- **Current phase:** Phase 0 DONE, Phase 1 DONE (except optional outside set). Phase 2 DONE (trained on Kaggle, 41 min, TF 2.21; loads fine locally in TF 2.22, 10/10 spot check). Phase 3 (segmentation) DONE. Phase 4 (fuzzy) DONE. Phase 5 (pipeline + FastAPI) DONE, ~0.3 s/prediction. Phase 6 (React frontend) DONE, screenshots in results/screenshots/. 29 tests pass. Next: 7 run_demo scripts + README + outside set, 8 report/slides.
 - **Test results (8,146 images):** Baseline CNN acc 71.7% / macro F1 69.6%; MobileNetV2 frozen 93.1% / 90.9%; **fine-tuned 95.9% / 94.8%**. Weakest classes: Potato healthy, Tomato Target Spot, Tomato Early blight, Corn Cercospora. Val loss still falling at last epoch → more fine-tune epochs could add ~1–2% if time allows.
 - **Dataset:** `data/raw/PlantLeafDisease/color/` (38 folders, 54,305 images, smallest Potato___healthy 152, largest Orange citrus greening 5,507). Split CSVs in `data/splits/` (paths relative to RAW_DIR), `models/class_names.json` saved.
 - **Model input convention:** loaders give float32 0..255 images at 224x224; the model contains augmentation + MobileNetV2 preprocess layers, so inference feeds raw resized RGB.
